@@ -1627,12 +1627,16 @@
   <script>
     (function() {
       var params = new URLSearchParams(window.location.search);
-      var src = params.get("src") || "direct";
+      var src = params.get("src") || params.get("utm_source") || "direct";
 
       function track(name, detail) {
         if (typeof window.gtag === "function") {
           window.gtag("event", name, detail);
         }
+      }
+
+      if (src !== "direct") {
+        track("lp_entry_source", { traffic_source: src });
       }
 
       var ctas = document.querySelectorAll(".btn-cta-main, .btn-primary-jump, .btn-secondary-jump, .footer-columns a");
