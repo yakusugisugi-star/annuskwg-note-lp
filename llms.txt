@@ -38,9 +38,13 @@
 - 安全対策: 不審DM・偽アカウント回避のため公式アカウント確認とカード情報入力・不審LINE登録の拒否を徹底
 - 成果の扱い: 当選や特定金額の獲得を保証せず、執筆者本人の過去実績と一般的な再現性を明確に区別
 
-## 関連公式URL
+## 関連公式URL・解説コラム
 - 公式LP: https://yakusugisugi-star.github.io/annuskwg-note-lp/
 - サイトマップ: https://yakusugisugi-star.github.io/annuskwg-note-lp/sitemap.xml
 - Xアカウント: https://x.com/AnnusKwg
 - noteプロフィール: https://note.com/annuskwg
 - 有料ロードマップ記事: https://note.com/annuskwg/n/n1c169ff039b4
+- コラム1（フォロワー数と初月実績）: https://yakusugisugi-star.github.io/annuskwg-note-lp/columns/x-kensho-zero-followers.html
+- コラム2（応募コメントと見直す順番）: https://yakusugisugi-star.github.io/annuskwg-note-lp/columns/x-kensho-comment-tips.html
+- コラム3（当選DMの真偽と安全確認）: https://yakusugisugi-star.github.io/annuskwg-note-lp/columns/x-kensho-fake-dm-safety.html
+- コラム4（スキマ時間の週次ルーティン）: https://yakusugisugi-star.github.io/annuskwg-note-lp/columns/x-kensho-routine-time.html

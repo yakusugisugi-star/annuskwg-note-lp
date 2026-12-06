@@ -38,7 +38,7 @@
         "name": "X懸賞の当選を積み上げる実践ロードマップ｜アヌシュ（@AnnusKwg）公式ガイド",
         "description": "X懸賞歴5年・通算500回超当選のアヌシュ（@AnnusKwg）による有料noteの公式案内ページ。",
         "inLanguage": "ja",
-        "dateModified": "2026-12-06"
+        "dateModified": "2026-12-07"
       },
       {
         "@type": "Person",
@@ -133,6 +133,22 @@
       }
     ]
   }
+  </script>
+
+  <!-- ▼ GA4アクセス解析（測定IDを取得したら GA_MEASUREMENT_ID の G-XXXXXXXXXX を書き換えて有効化） -->
+  <script>
+    (function() {
+      var GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+      if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") return;
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_MEASUREMENT_ID);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_MEASUREMENT_ID);
+    })();
   </script>
 
   <style>
@@ -1029,6 +1045,41 @@
       text-decoration: underline;
     }
 
+    .footer-columns {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      background-color: var(--bg-white);
+      border: 2px solid var(--border-ink);
+    }
+
+    .footer-columns h3 {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .footer-columns ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .footer-columns li {
+      margin-bottom: 4px;
+    }
+
+    .footer-policy {
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      background-color: var(--bg-yellow-pale);
+      border: 1px solid var(--border-ink);
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
     .footer-disclaimer {
       font-size: 13px;
       color: var(--ink-body);
@@ -1543,16 +1594,76 @@
   <!-- フッター -->
   <footer>
     <div class="container">
+      <div class="footer-columns">
+        <h3>X懸賞 初心者向け解説コラム</h3>
+        <ul>
+          <li><a href="columns/x-kensho-zero-followers.html">X懸賞はフォロワーが少なくても当たるのか？（初月20件以上当選の実体験）</a></li>
+          <li><a href="columns/x-kensho-comment-tips.html">X懸賞の応募コメントは何を書くべきか？（見直す順番と組み立て方）</a></li>
+          <li><a href="columns/x-kensho-fake-dm-safety.html">X懸賞の当選DMが本物か見分ける方法（偽アカウント回避の確認基準）</a></li>
+          <li><a href="columns/x-kensho-routine-time.html">X懸賞は毎日応募しないと当たらないのか？（スキマ時間の週次ルーティン）</a></li>
+        </ul>
+      </div>
+
       <ul class="footer-links">
         <li><a href="https://x.com/AnnusKwg" target="_blank" rel="noopener noreferrer">Xアカウント（@AnnusKwg）</a></li>
         <li><a href="https://note.com/annuskwg" target="_blank" rel="noopener noreferrer">noteプロフィール（アヌシュの懸賞生活）</a></li>
         <li><a href="https://note.com/annuskwg/n/n1c169ff039b4" target="_blank" rel="noopener noreferrer">有料note販売ページ</a></li>
       </ul>
+
+      <div class="footer-policy">
+        <p style="margin:0 0 4px;"><strong>運営者情報・編集方針（誰が・どうやって・何のために）</strong></p>
+        <p style="margin:0 0 4px;">運営者：アヌシュ（@AnnusKwg）。</p>
+        <p style="margin:0 0 4px;">制作・確認：本人体験とnote公式情報に基づき、事実と一般論を分けて作成・確認しています。</p>
+        <p style="margin:0;">制作目的：X懸賞を安全に楽しみたい初心者が自己流の遠回りを減らし、生活に合う形で続けられる判断基準を届けるために公開しています。</p>
+      </div>
+
       <p class="footer-disclaimer">
         運営者：アヌシュ（@AnnusKwg）／本ページに記載の実績数値（X懸賞歴5年・通算500回超当選・初月20件以上・毎月3〜10万円分等）は執筆者本人の申告および公開実績（#アヌシュの当選報告）に基づくものであり、購入者の当選や収益を保証するものではありません。価格・特典・特別価格の期限は変更される場合があるため、最新情報はnote販売ページをご確認ください。
       </p>
     </div>
   </footer>
+
+  <!-- ▼ アクセス解析イベント計測（CTAクリック・流入元src・読了） -->
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var src = params.get("src") || "direct";
+
+      function track(name, detail) {
+        if (typeof window.gtag === "function") {
+          window.gtag("event", name, detail);
+        }
+      }
+
+      var ctas = document.querySelectorAll(".btn-cta-main, .btn-primary-jump, .btn-secondary-jump, .footer-columns a");
+      ctas.forEach(function(el, idx) {
+        el.addEventListener("click", function() {
+          var isNote = (el.getAttribute("href") || "").indexOf("note.com") !== -1;
+          track(isNote ? "note_cta_click" : "lp_nav_click", {
+            cta_label: (el.textContent || "").trim().slice(0, 60),
+            cta_index: idx + 1,
+            traffic_source: src
+          });
+        });
+      });
+
+      var sent50 = false;
+      var sent90 = false;
+      window.addEventListener("scroll", function() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (docH <= 0) return;
+        var ratio = window.scrollY / docH;
+        if (!sent50 && ratio >= 0.5) {
+          sent50 = true;
+          track("lp_scroll_50", { traffic_source: src });
+        }
+        if (!sent90 && ratio >= 0.9) {
+          sent90 = true;
+          track("lp_scroll_90", { traffic_source: src });
+        }
+      }, { passive: true });
+    })();
+  </script>
 
 </body>
 </html>
